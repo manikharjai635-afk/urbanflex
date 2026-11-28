@@ -1,0 +1,8 @@
+{
+  "name": "URBANFLEX",
+  "description": "AI-powered luxury fashion e-commerce platform specializing in monochrome men's and women's clothing, footwear, accessories, and personalized AI styling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
