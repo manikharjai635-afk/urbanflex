@@ -27,6 +27,7 @@ import {
 import { generateStylistRecommendations } from '../lib/gemini.ts';
 
 const app = express();
+app.set('trust proxy', 1);
 app.use(express.json({ limit: '5mb' }));
 
 // Normalize Netlify Functions proxy paths (/.netlify/functions/api/* -> /api/*)
@@ -35,6 +36,16 @@ app.use((req, _res, next) => {
     req.url = req.url.replace(/^\/\.netlify\/functions\/api/, '/api') || '/api';
   }
   next();
+});
+
+app.get('/api/health', async (_req: Request, res: Response) => {
+  try {
+    await db.execute(sql`SELECT 1`);
+    res.json({ status: 'ok', database: 'connected' });
+  } catch (error) {
+    console.error('Health check failed:', error);
+    res.status(503).json({ status: 'degraded', database: 'disconnected' });
+  }
 });
 
 // Helper to safely parse JSON string arrays from DB

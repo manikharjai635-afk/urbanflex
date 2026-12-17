@@ -8,19 +8,35 @@ declare global {
 
 export const createPool = () => {
   if (!global._postgresPool) {
-    const sqlHost = process.env.SQL_HOST;
+    const databaseUrl = process.env.DATABASE_URL?.trim();
+    const sqlHost = process.env.SQL_HOST || process.env.PGHOST;
     const isUnixSocket = Boolean(sqlHost && sqlHost.startsWith('/'));
-    const sqlPort = process.env.SQL_PORT ? Number(process.env.SQL_PORT) : undefined;
+    const sqlPort =
+      process.env.SQL_PORT || process.env.PGPORT
+        ? Number(process.env.SQL_PORT || process.env.PGPORT)
+        : undefined;
+
+    const explicitSsl = process.env.SQL_SSL?.trim().toLowerCase();
+    const urlRequiresSsl = Boolean(
+      databaseUrl &&
+        (/sslmode=(require|verify-ca|verify-full)/i.test(databaseUrl) ||
+          /(supabase|neon\.tech|render\.com|aivencloud\.com|cockroachlabs)/i.test(databaseUrl))
+    );
     const useSsl =
-      process.env.SQL_SSL === 'true' ||
-      (!isUnixSocket && process.env.NETLIFY === 'true');
+      explicitSsl === 'true' ||
+      (explicitSsl !== 'false' &&
+        (urlRequiresSsl || (!isUnixSocket && process.env.NETLIFY === 'true')));
 
     global._postgresPool = new Pool({
-      host: sqlHost,
-      ...(sqlPort ? { port: sqlPort } : {}),
-      user: process.env.SQL_USER,
-      password: process.env.SQL_PASSWORD,
-      database: process.env.SQL_DB_NAME,
+      ...(databaseUrl
+        ? { connectionString: databaseUrl }
+        : {
+            host: sqlHost,
+            ...(sqlPort ? { port: sqlPort } : {}),
+            user: process.env.SQL_USER || process.env.PGUSER,
+            password: process.env.SQL_PASSWORD || process.env.PGPASSWORD,
+            database: process.env.SQL_DB_NAME || process.env.PGDATABASE,
+          }),
       ...(useSsl ? { ssl: { rejectUnauthorized: false } } : {}),
       max: process.env.NETLIFY === 'true' ? 3 : 10,
       connectionTimeoutMillis: 15000,
