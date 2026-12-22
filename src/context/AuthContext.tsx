@@ -1,13 +1,13 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import {
-  User as FirebaseUser,
+  type User as FirebaseUser,
   onAuthStateChanged,
   signInWithPopup,
   signOut as firebaseSignOut,
 } from 'firebase/auth';
 import { auth, googleAuthProvider } from '../lib/firebase.ts';
 import { apiFetch } from '../lib/api.ts';
-import { UserProfile } from '../types.ts';
+import type { UserProfile } from '../types.ts';
 
 interface AuthContextValue {
   firebaseUser: FirebaseUser | null;

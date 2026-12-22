@@ -8,7 +8,7 @@ import {
   Search,
   Lock,
 } from 'lucide-react';
-import { CartItem, Order, UserProfile } from '../types.ts';
+import type { CartItem, Order, UserProfile } from '../types.ts';
 import { apiFetch, formatPrice } from '../lib/api.ts';
 import { ResilientImage } from './ResilientImage.tsx';
 

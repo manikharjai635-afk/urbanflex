@@ -21,7 +21,7 @@ import {
   Search,
   RotateCcw,
 } from 'lucide-react';
-import {
+import type {
   AdminAnalytics,
   Department,
   Order,

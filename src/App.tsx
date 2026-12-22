@@ -9,7 +9,7 @@ import {
   Check,
 } from 'lucide-react';
 import { useAuth } from './context/AuthContext.tsx';
-import {
+import type {
   CartItem,
   Category,
   Order,
@@ -18,7 +18,7 @@ import {
   StylistResponse,
 } from './types.ts';
 import { apiFetch, formatPrice, STUDIO_MEDIA } from './lib/api.ts';
-import { Navbar, AppView } from './components/Navbar.tsx';
+import { Navbar, type AppView } from './components/Navbar.tsx';
 import { ProductCard } from './components/ProductCard.tsx';
 import { ResilientImage } from './components/ResilientImage.tsx';
 import { AIStylistSection } from './components/AIStylistSection.tsx';

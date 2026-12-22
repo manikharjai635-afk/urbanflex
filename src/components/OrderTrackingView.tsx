@@ -11,7 +11,7 @@ import {
   Lock,
   XCircle,
 } from 'lucide-react';
-import { Order, TrackedOrderResponse, UserProfile } from '../types.ts';
+import type { Order, TrackedOrderResponse, UserProfile } from '../types.ts';
 import { apiFetch, formatPrice } from '../lib/api.ts';
 import { ResilientImage } from './ResilientImage.tsx';
 

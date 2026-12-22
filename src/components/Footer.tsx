@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { apiFetch } from '../lib/api.ts';
-import { AppView } from './Navbar.tsx';
+import type { AppView } from './Navbar.tsx';
 
 interface FooterProps {
   onNavigate: (view: AppView, department?: string) => void;

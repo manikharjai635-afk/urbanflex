@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
-import { Category, Product } from '../types.ts';
+import type { Category, Product } from '../types.ts';
 import { ProductCard } from './ProductCard.tsx';
 
 interface CatalogViewProps {

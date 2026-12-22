@@ -8,7 +8,7 @@ import {
   Check,
   AlertCircle,
 } from 'lucide-react';
-import { Product, StylistResponse } from '../types.ts';
+import type { Product, StylistResponse } from '../types.ts';
 import { apiFetch, formatPrice } from '../lib/api.ts';
 import { ProductCard } from './ProductCard.tsx';
 import { ResilientImage } from './ResilientImage.tsx';

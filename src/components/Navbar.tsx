@@ -10,7 +10,7 @@ import {
   Package,
   LogOut,
 } from 'lucide-react';
-import { UserProfile } from '../types.ts';
+import type { UserProfile } from '../types.ts';
 
 export type AppView =
   | 'home'

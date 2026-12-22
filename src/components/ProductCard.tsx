@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Heart, ShoppingBag, Zap, Check } from 'lucide-react';
-import { Product } from '../types.ts';
+import type { Product } from '../types.ts';
 import { formatPrice } from '../lib/api.ts';
 import { ResilientImage } from './ResilientImage.tsx';
 

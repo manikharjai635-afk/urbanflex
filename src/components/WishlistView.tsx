@@ -1,5 +1,5 @@
 import { Heart, ArrowRight } from 'lucide-react';
-import { Product } from '../types.ts';
+import type { Product } from '../types.ts';
 import { ProductCard } from './ProductCard.tsx';
 
 interface WishlistViewProps {

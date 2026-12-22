@@ -11,7 +11,7 @@ import {
   Minus,
   Plus,
 } from 'lucide-react';
-import { Product, Review, UserProfile } from '../types.ts';
+import type { Product, Review, UserProfile } from '../types.ts';
 import { apiFetch, formatPrice } from '../lib/api.ts';
 import { ResilientImage } from './ResilientImage.tsx';
 import { ProductCard } from './ProductCard.tsx';

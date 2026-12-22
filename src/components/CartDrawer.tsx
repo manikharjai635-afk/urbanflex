@@ -1,5 +1,5 @@
 import { X, Minus, Plus, Trash2, ArrowRight, ShoppingBag } from 'lucide-react';
-import { CartItem } from '../types.ts';
+import type { CartItem } from '../types.ts';
 import { formatPrice } from '../lib/api.ts';
 import { ResilientImage } from './ResilientImage.tsx';
 
