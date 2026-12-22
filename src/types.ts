@@ -1,4 +1,4 @@
-export type Department = 'MEN' | 'WOMEN' | 'ACCESSORIES';
+export type Department = 'MEN' | 'WOMEN';
 
 export interface Category {
   id: number;

@@ -38,5 +38,4 @@ export const STUDIO_MEDIA = {
   womens: '/src/assets/images/womens_luxury_collection_1795844885862.jpg',
   sneakers: '/src/assets/images/urbanflex_sneakers_studio_1795844886301.jpg',
   formalShoes: '/src/assets/images/urbanflex_formal_shoes_1795844887074.jpg',
-  accessories: '/src/assets/images/urbanflex_accessories_studio_1795844885072.jpg',
 };

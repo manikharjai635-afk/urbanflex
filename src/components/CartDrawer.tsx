@@ -26,9 +26,9 @@ export function CartDrawer({
     (sum, item) => sum + item.product.priceCents * item.quantity,
     0
   );
-  const freeShippingThreshold = 1500000;
+  const freeShippingThreshold = 800000;
   const remainingForFreeShipping = Math.max(0, freeShippingThreshold - subtotalCents);
-  const shippingCents = subtotalCents === 0 || subtotalCents >= freeShippingThreshold ? 0 : 49900;
+  const shippingCents = subtotalCents === 0 || subtotalCents >= freeShippingThreshold ? 0 : 24900;
   const totalCents = subtotalCents + shippingCents;
 
   return (

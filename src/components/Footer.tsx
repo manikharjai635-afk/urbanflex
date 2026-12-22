@@ -123,10 +123,10 @@ export function Footer({ onNavigate, isAdmin }: FooterProps) {
             <li>
               <button
                 type="button"
-                onClick={() => onNavigate('catalog', 'ACCESSORIES')}
+                onClick={() => onNavigate('catalog', 'SHOES')}
                 className="hover:text-white transition-colors cursor-pointer"
               >
-                Luxury Accessories
+                Footwear &amp; Shoes
               </button>
             </li>
             <li>
@@ -173,17 +173,15 @@ export function Footer({ onNavigate, isAdmin }: FooterProps) {
                 Order Tracking
               </button>
             </li>
-            {isAdmin && (
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('admin')}
-                  className="text-zinc-200 hover:text-white transition-colors cursor-pointer"
-                >
-                  Admin Dashboard
-                </button>
-              </li>
-            )}
+            <li>
+              <button
+                type="button"
+                onClick={() => onNavigate('admin')}
+                className={`${isAdmin ? 'text-zinc-200 font-medium' : 'text-zinc-400'} hover:text-white transition-colors cursor-pointer`}
+              >
+                Admin Dashboard
+              </button>
+            </li>
           </ul>
         </div>
 
@@ -192,7 +190,7 @@ export function Footer({ onNavigate, isAdmin }: FooterProps) {
             Client Services
           </h3>
           <ul className="space-y-2.5 text-xs text-zinc-400">
-            <li>Complimentary Express Shipping (₹15,000+)</li>
+            <li>Complimentary Express Shipping (₹8,000+)</li>
             <li>Cash on Delivery & Instant Pay</li>
             <li>30-Day Tailored Exchanges</li>
             <li>concierge@urbanflex.store</li>

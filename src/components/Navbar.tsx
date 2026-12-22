@@ -52,7 +52,7 @@ export function Navbar({
   const navItems: Array<{ label: string; view: AppView; dept?: string }> = [
     { label: 'Men', view: 'catalog', dept: 'MEN' },
     { label: 'Women', view: 'catalog', dept: 'WOMEN' },
-    { label: 'Accessories', view: 'catalog', dept: 'ACCESSORIES' },
+    { label: 'Shoes', view: 'catalog', dept: 'SHOES' },
     { label: 'AI Stylist', view: 'stylist' },
     { label: 'Track Order', view: 'track' },
   ];
@@ -98,6 +98,20 @@ export function Navbar({
 
         {/* Zone 3: Utility Icons + Primary Bag Action */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          {user?.role === 'admin' && (
+            <button
+              type="button"
+              onClick={() => onNavigate('admin')}
+              className={`hidden md:inline-flex items-center gap-1.5 h-9 px-3 border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                currentView === 'admin'
+                  ? 'border-zinc-950 bg-zinc-950 text-white'
+                  : 'border-zinc-300 bg-white text-zinc-900 hover:border-zinc-950'
+              }`}
+            >
+              <Shield className="h-3.5 w-3.5" />
+              Admin
+            </button>
+          )}
           <button
             type="button"
             onClick={onOpenSearch}

@@ -8,7 +8,6 @@ export const STUDIO_IMAGES = {
   womens: '/src/assets/images/womens_luxury_collection_1795844885862.jpg',
   sneakers: '/src/assets/images/urbanflex_sneakers_studio_1795844886301.jpg',
   formalShoes: '/src/assets/images/urbanflex_formal_shoes_1795844887074.jpg',
-  accessories: '/src/assets/images/urbanflex_accessories_studio_1795844885072.jpg',
 };
 
 const SEED_CATEGORIES = [
@@ -31,18 +30,13 @@ const SEED_CATEGORIES = [
   { name: 'Jackets', slug: 'women-jackets', department: 'WOMEN', description: 'Structured blazers and minimalist wool coats' },
   { name: 'Sneakers', slug: 'women-sneakers', department: 'WOMEN', description: 'Monochrome court and sculptural leather trainers' },
   { name: 'Casual Shoes', slug: 'women-casual-shoes', department: 'WOMEN', description: 'Architectural ankle boots and sleek mules' },
-  // ACCESSORIES
-  { name: 'Watches', slug: 'accessories-watches', department: 'ACCESSORIES', description: 'Brushed steel monochrome timepieces' },
-  { name: 'Belts', slug: 'accessories-belts', department: 'ACCESSORIES', description: 'Full-grain leather with satin silver hardware' },
-  { name: 'Bags', slug: 'accessories-bags', department: 'ACCESSORIES', description: 'Structured calfskin crossbody and tote bags' },
-  { name: 'Sunglasses', slug: 'accessories-sunglasses', department: 'ACCESSORIES', description: 'Sculpted Japanese acetate eyewear' },
 ];
 
 interface SeedProduct {
   categorySlug: string;
   name: string;
   slug: string;
-  department: 'MEN' | 'WOMEN' | 'ACCESSORIES';
+  department: 'MEN' | 'WOMEN';
   subcategory: string;
   description: string;
   priceCents: number;
@@ -68,7 +62,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'T-Shirts',
     description:
       'Cut from combed 320gsm organic cotton jersey with a structured mock-rib collar and clean boxy drape. Designed to anchor layered evening looks or stand alone with tailored trousers.',
-    priceCents: 550000,
+    priceCents: 329900,
     imageUrl: STUDIO_IMAGES.mens,
     imagePosition: '50% 25%',
     color: 'Chalk White',
@@ -86,7 +80,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'T-Shirts',
     description:
       'Ultra-smooth mercerised Pima cotton in deep matte obsidian with a subtle tonal sheen. Holds a crisp silhouette from morning lectures to late-night dinners.',
-    priceCents: 610000,
+    priceCents: 349900,
     imageUrl: STUDIO_IMAGES.hero,
     imagePosition: '42% 24%',
     color: 'Obsidian Black',
@@ -103,7 +97,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Shirts',
     description:
       'High-density Italian cotton poplin engineered with a clean concealed button placket and architectural French cuffs. Crisp enough for formal evenings and sharp under a bomber.',
-    priceCents: 1150000,
+    priceCents: 649900,
     imageUrl: STUDIO_IMAGES.mens,
     imagePosition: '50% 30%',
     color: 'Pure White',
@@ -120,7 +114,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Shirts',
     description:
       'Matte water-repellent Japanese twill overshirt finished with concealed matte silver snaps. Built for effortless transitional layering over monochrome basics.',
-    priceCents: 1400000,
+    priceCents: 799900,
     imageUrl: STUDIO_IMAGES.hero,
     imagePosition: '42% 30%',
     color: 'Charcoal',
@@ -138,7 +132,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Jeans',
     description:
       '13.5oz sulfur-dyed black selvedge denim cut with a refined slim-tapered leg and satin silver rivets. Breaks in cleanly while preserving its deep pitch-black finish.',
-    priceCents: 1320000,
+    priceCents: 749900,
     imageUrl: STUDIO_IMAGES.mens,
     imagePosition: '50% 72%',
     color: 'Obsidian Black',
@@ -156,8 +150,8 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Trousers',
     description:
       'Virgin Merino wool blend tailored with a sharp single front crease, clean waistband tab, and subtle ankle taper. Elevates sneakers and formal shoes alike.',
-    priceCents: 1570000,
-    compareAtCents: 1830000,
+    priceCents: 899900,
+    compareAtCents: 1099900,
     imageUrl: STUDIO_IMAGES.mens,
     imagePosition: '50% 68%',
     color: 'Charcoal Grey',
@@ -175,7 +169,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Hoodies',
     description:
       'Double-lined hood with zero drawcords and dropped architectural shoulders crafted from 480gsm French terry. Delivers refined luxury presence to relaxed days.',
-    priceCents: 1230000,
+    priceCents: 699900,
     imageUrl: STUDIO_IMAGES.hero,
     imagePosition: '42% 35%',
     color: 'Obsidian Black',
@@ -193,8 +187,8 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Jackets',
     description:
       'Clean-lined matte wool-tech bomber jacket featuring brushed gunmetal two-way hardware and structured rib trims. Effortless polish from campus to evening cocktails.',
-    priceCents: 2250000,
-    compareAtCents: 2510000,
+    priceCents: 1299900,
+    compareAtCents: 1549900,
     imageUrl: STUDIO_IMAGES.mens,
     imagePosition: '50% 22%',
     color: 'Obsidian Black',
@@ -212,7 +206,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Jackets',
     description:
       'Full-length tailored overcoat in double-faced Italian wool-cashmere with crisp notched lapels and clean horn buttons. A signature silhouette for commanding presence.',
-    priceCents: 3270000,
+    priceCents: 1899900,
     imageUrl: STUDIO_IMAGES.hero,
     imagePosition: '42% 28%',
     color: 'Obsidian Black',
@@ -229,7 +223,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Sneakers',
     description:
       'Hand-lasted matte black Italian Nappa leather upper set on a contrast chalk white Margom rubber sole with a brushed silver heel stabilizer.',
-    priceCents: 1910000,
+    priceCents: 1099900,
     imageUrl: STUDIO_IMAGES.sneakers,
     imagePosition: '50% 50%',
     color: 'Black & White',
@@ -247,7 +241,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Casual Shoes',
     description:
       'Sleek matte black box-calf Chelsea boots engineered on a streamlined Blake-stitched leather-and-rubber lug sole. Pairs seamlessly with tapered denim or wool trousers.',
-    priceCents: 2340000,
+    priceCents: 1349900,
     imageUrl: STUDIO_IMAGES.formalShoes,
     imagePosition: '78% 55%',
     color: 'Matte Black',
@@ -265,7 +259,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Formal Shoes',
     description:
       'Hand-burnished full-grain Italian calfskin formal derbies with a chiselled almond toe and leather-stacked heel. Crafted for boardrooms, galas, and formal celebrations.',
-    priceCents: 2510000,
+    priceCents: 1449900,
     imageUrl: STUDIO_IMAGES.formalShoes,
     imagePosition: '24% 58%',
     color: 'Obsidian Black',
@@ -284,7 +278,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Tops',
     description:
       'Fluid 22-momme mulberry silk top in luminous alabaster ivory with an architectural scoop neckline. Effortlessly layers beneath structured blazers or stands alone for evening.',
-    priceCents: 1000000,
+    priceCents: 549900,
     imageUrl: STUDIO_IMAGES.womens,
     imagePosition: '50% 34%',
     color: 'Alabaster White',
@@ -302,7 +296,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'T-Shirts',
     description:
       'Tailored crewneck tee crafted from crisp Peruvian Pima cotton with softly structured shoulders and a clean tuck-ready hem.',
-    priceCents: 530000,
+    priceCents: 299900,
     imageUrl: STUDIO_IMAGES.hero,
     imagePosition: '58% 28%',
     color: 'Chalk White',
@@ -319,8 +313,8 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Dresses',
     description:
       'Sculptural black compact-knit column midi dress featuring razor-clean seaming, a refined square neckline, and a subtle back vent for effortless evening movement.',
-    priceCents: 2080000,
-    compareAtCents: 2380000,
+    priceCents: 1199900,
+    compareAtCents: 1449900,
     imageUrl: STUDIO_IMAGES.womens,
     imagePosition: '50% 42%',
     color: 'Obsidian Black',
@@ -338,7 +332,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Jeans',
     description:
       'Clean-wash pitch black organic cotton denim engineered with a waist-defining high rise, elongated straight leg, and matte silver hardware.',
-    priceCents: 1260000,
+    priceCents: 699900,
     imageUrl: STUDIO_IMAGES.hero,
     imagePosition: '58% 66%',
     color: 'Obsidian Black',
@@ -355,7 +349,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Trousers',
     description:
       'High-waisted wide-leg tailored trousers draped in fine charcoal virgin wool with deep front pleats and floor-skimming architectural volume.',
-    priceCents: 1660000,
+    priceCents: 949900,
     imageUrl: STUDIO_IMAGES.womens,
     imagePosition: '50% 70%',
     color: 'Charcoal Grey',
@@ -373,8 +367,8 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Jackets',
     description:
       'Single-breasted obsidian wool-crepe blazer tailored with architectural shoulders, satin lining, and clean jetted pockets. Transitions seamlessly from boardroom to cocktail hour.',
-    priceCents: 2420000,
-    compareAtCents: 2720000,
+    priceCents: 1399900,
+    compareAtCents: 1699900,
     imageUrl: STUDIO_IMAGES.womens,
     imagePosition: '50% 25%',
     color: 'Obsidian Black',
@@ -392,7 +386,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Jackets',
     description:
       'Boxy cropped jacket in brushed charcoal melton wool with concealed silver snap closures. Pairs sharply with high-rise trousers or denim.',
-    priceCents: 2000000,
+    priceCents: 1149900,
     imageUrl: STUDIO_IMAGES.hero,
     imagePosition: '58% 34%',
     color: 'Charcoal',
@@ -409,7 +403,7 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Sneakers',
     description:
       'Supple Italian calfskin low-top trainers finished with tonal stitched paneling, a crisp chalk sole, and a satin silver heel clip.',
-    priceCents: 1790000,
+    priceCents: 999900,
     imageUrl: STUDIO_IMAGES.sneakers,
     imagePosition: '50% 50%',
     color: 'Black & White',
@@ -427,86 +421,13 @@ const SEED_PRODUCTS: SeedProduct[] = [
     subcategory: 'Casual Shoes',
     description:
       'Glove-soft black calfskin ankle boots elevated on an architectural 55mm architectural block heel. Built for all-day poise and understated edge.',
-    priceCents: 2170000,
+    priceCents: 1249900,
     imageUrl: STUDIO_IMAGES.formalShoes,
     imagePosition: '76% 52%',
     color: 'Obsidian Black',
     sizes: ['36', '37', '38', '39', '40'],
     styleTags: ['classy', 'luxury', 'modern', 'chic'],
     occasions: ['party', 'office', 'date', 'casual'],
-    isBestSeller: true,
-  },
-
-  // ACCESSORIES (4 luxury unisex pieces covering all 4 categories)
-  {
-    categorySlug: 'accessories-watches',
-    name: 'Chronos Brushed Steel Monochrome Watch',
-    slug: 'chronos-brushed-steel-watch',
-    department: 'ACCESSORIES',
-    subcategory: 'Watches',
-    description:
-      '39mm 316L brushed stainless steel timepiece with an anti-reflective sapphire crystal, pitch-black sunburst dial, and precision Japanese automatic movement.',
-    priceCents: 2890000,
-    compareAtCents: 3320000,
-    imageUrl: STUDIO_IMAGES.accessories,
-    imagePosition: '28% 30%',
-    color: 'Brushed Silver',
-    sizes: ['One Size'],
-    styleTags: ['luxury', 'classy', 'minimalist', 'modern'],
-    occasions: ['office', 'formal', 'party', 'everyday'],
-    isBestSeller: true,
-    isTrending: true,
-  },
-  {
-    categorySlug: 'accessories-belts',
-    name: 'Strata Pebbled Leather Silver-Buckle Belt',
-    slug: 'strata-leather-silver-buckle-belt',
-    department: 'ACCESSORIES',
-    subcategory: 'Belts',
-    description:
-      'Full-grain Italian pebbled black calfskin belt anchored by a precision-milled satin silver rectangular buckle and tonal keeper.',
-    priceCents: 810000,
-    imageUrl: STUDIO_IMAGES.accessories,
-    imagePosition: '74% 25%',
-    color: 'Black & Silver',
-    sizes: ['S (30-32)', 'M (32-34)', 'L (34-36)'],
-    styleTags: ['classy', 'minimalist', 'tailored', 'luxury'],
-    occasions: ['office', 'formal', 'party', 'casual'],
-    isNewArrival: true,
-  },
-  {
-    categorySlug: 'accessories-bags',
-    name: 'Cube Structured Leather Crossbody Bag',
-    slug: 'cube-structured-leather-crossbody',
-    department: 'ACCESSORIES',
-    subcategory: 'Bags',
-    description:
-      'Architectural envelope crossbody crafted in matte pebbled black calfskin with a discreet polished silver clasp and adjustable strap.',
-    priceCents: 2080000,
-    imageUrl: STUDIO_IMAGES.accessories,
-    imagePosition: '72% 72%',
-    color: 'Obsidian Black',
-    sizes: ['One Size'],
-    styleTags: ['luxury', 'minimalist', 'modern', 'urban'],
-    occasions: ['party', 'college', 'casual', 'date'],
-    isTrending: true,
-    isNewArrival: true,
-  },
-  {
-    categorySlug: 'accessories-sunglasses',
-    name: 'Kuro Architectural Acetate Sunglasses',
-    slug: 'kuro-architectural-sunglasses',
-    department: 'ACCESSORIES',
-    subcategory: 'Sunglasses',
-    description:
-      'Hand-finished matte black Japanese acetate frame with beveled geometric browline, sterling silver temple pins, and polarized UV400 smoke lenses.',
-    priceCents: 1400000,
-    imageUrl: STUDIO_IMAGES.accessories,
-    imagePosition: '28% 72%',
-    color: 'Matte Black',
-    sizes: ['One Size'],
-    styleTags: ['modern', 'luxury', 'streetwear', 'minimalist'],
-    occasions: ['casual', 'college', 'travel', 'party'],
     isBestSeller: true,
   },
 ];
@@ -616,15 +537,6 @@ export async function ensureCatalogSeeded(): Promise<void> {
           title: 'My go-to pair for campus and evenings',
           comment:
             'Zero break-in time. The brushed silver heel clip gives just enough contrast against the matte black Nappa leather without shouting for attention.',
-        },
-        {
-          slug: 'chronos-brushed-steel-watch',
-          authorName: 'Kabir Sharma',
-          authorRole: 'Venture Associate, Bengaluru',
-          rating: 5,
-          title: 'Understated monochrome precision',
-          comment:
-            'Recommended by the AI Stylist to complete my neutral wardrobe. The 39mm brushed steel case sits flat under a cuff and matches every black or grey look.',
         },
         {
           slug: 'nocturne-architectural-midi-dress',

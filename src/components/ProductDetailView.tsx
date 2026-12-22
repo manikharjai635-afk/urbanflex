@@ -319,7 +319,7 @@ export function ProductDetailView({
             <div className="pt-3 border-t border-zinc-100 space-y-2">
               <p className="flex items-center gap-2.5">
                 <Truck className="h-4 w-4 text-zinc-900 shrink-0" />
-                Complimentary express delivery on orders above ₹15,000 · Cash on Delivery available
+                Complimentary express delivery on orders above ₹8,000 · Cash on Delivery available
               </p>
               <p className="flex items-center gap-2.5">
                 <ShieldCheck className="h-4 w-4 text-zinc-900 shrink-0" />

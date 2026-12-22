@@ -40,7 +40,12 @@ type ShowcaseTab =
 export default function App() {
   const { profile, idToken, signInWithGoogle, signOut } = useAuth();
 
-  const [view, setView] = useState<AppView>('home');
+  const [view, setView] = useState<AppView>(() => {
+    if (typeof window !== 'undefined' && window.location.pathname === '/admin') {
+      return 'admin';
+    }
+    return 'home';
+  });
   const [catalogDept, setCatalogDept] = useState<string>('ALL');
   const [catalogSearch, setCatalogSearch] = useState<string>('');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -162,6 +167,18 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idToken, profile]);
 
+  useEffect(() => {
+    const handlePopState = () => {
+      if (window.location.pathname === '/admin') {
+        setView('admin');
+      } else {
+        setView((curr) => (curr === 'admin' ? 'home' : curr));
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   const handleNavigate = useCallback((nextView: AppView, dept?: string) => {
     if (dept) {
       setCatalogDept(dept);
@@ -169,6 +186,13 @@ export default function App() {
     }
     if (nextView === 'track') {
       setTrackOrderNumber('');
+    }
+    if (typeof window !== 'undefined') {
+      if (nextView === 'admin' && window.location.pathname !== '/admin') {
+        window.history.pushState({}, '', '/admin');
+      } else if (nextView !== 'admin' && window.location.pathname === '/admin') {
+        window.history.pushState({}, '', '/');
+      }
     }
     setView(nextView);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -420,8 +444,7 @@ export default function App() {
           .filter(
             (p) =>
               p.isTrending &&
-              !['Sneakers', 'Casual Shoes', 'Formal Shoes'].includes(p.subcategory) &&
-              p.department !== 'ACCESSORIES'
+              !['Sneakers', 'Casual Shoes', 'Formal Shoes'].includes(p.subcategory)
           )
           .slice(0, 4);
     }
@@ -561,7 +584,7 @@ export default function App() {
                       Tailored for Your Presence. Curated by Intelligence.
                     </h1>
                     <p className="mt-5 text-sm sm:text-base text-zinc-200 leading-relaxed max-w-xl">
-                      Architectural menswear, womenswear, Italian leather footwear, and minimalist accessories matched directly to your personality and lifestyle.
+                      Architectural menswear, womenswear, and Italian leather footwear matched directly to your personality and lifestyle.
                     </p>
                     <div className="mt-8 flex flex-wrap items-center gap-3.5">
                       <button
@@ -589,7 +612,7 @@ export default function App() {
               </div>
             </section>
 
-            {/* 2. SHOP MEN'S, WOMEN'S & ACCESSORIES EDITORIAL GATEWAYS */}
+            {/* 2. SHOP MEN'S, WOMEN'S & FOOTWEAR EDITORIAL GATEWAYS */}
             <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-16 sm:py-24">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                 <div>
@@ -665,15 +688,15 @@ export default function App() {
                   </div>
                 </button>
 
-                {/* Accessories & Footwear */}
+                {/* Footwear & Shoes */}
                 <button
                   type="button"
-                  onClick={() => handleNavigate('catalog', 'ACCESSORIES')}
+                  onClick={() => handleNavigate('catalog', 'SHOES')}
                   className="group relative aspect-[3/4] overflow-hidden bg-zinc-900 text-left cursor-pointer"
                 >
                   <ResilientImage
-                    src={STUDIO_MEDIA.accessories}
-                    alt="Shop Luxury Accessories"
+                    src={STUDIO_MEDIA.sneakers}
+                    alt="Shop Footwear & Shoes"
                     objectPosition="50% 50%"
                     darkSurface
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -681,13 +704,13 @@ export default function App() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white">
                     <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-300 mb-1">
-                      03 · Finishing Pieces
+                      03 · Footwear
                     </p>
                     <h3 className="font-display text-3xl font-medium">
-                      Watches, Bags & Eyewear
+                      Sneakers, Boots &amp; Shoes
                     </h3>
                     <p className="text-xs text-zinc-300 mt-2">
-                      Brushed Steel Timepieces · Leather Belts · Crossbody Bags
+                      Nappa Sneakers · Chelsea Boots · Calfskin Derbies
                     </p>
                   </div>
                 </button>

@@ -76,13 +76,13 @@ export async function generateStylistRecommendations(params: {
     sizes: item.availableSizes,
   }));
 
-  const systemInstruction = `You are the senior AI Personal Stylist for URBANFLEX, a luxury monochrome fashion house specializing in refined men's clothing, women's clothing, footwear, and accessories. All prices and budgets are in Indian Rupees (₹ / INR).
+  const systemInstruction = `You are the senior AI Personal Stylist for URBANFLEX, a monochrome fashion house specializing in refined men's and women's clothing and footwear. All prices and budgets are in Indian Rupees (₹ / INR).
 
 STRICT RULES:
 1. Analyze the customer's personality, lifestyle, occasions, color preferences, clothing styles, footwear preferences, and budget (in ₹ INR).
 2. You MUST ONLY recommend products whose exact integer "id" exists in the PROVIDED_CATALOG JSON array below. NEVER invent product IDs, product names, or prices.
-3. Recommend between 6 and 10 diverse products covering relevant categories (such as T-shirts/Tops, Shirts/Dresses, Jeans/Trousers, Jackets/Hoodies, Sneakers, Formal/Casual Shoes, and Accessories) matching the customer's preferred department (${params.preferredDepartment}) and description. Accessories are unisex and pair well with any department.
-4. Build 2 to 3 complete, wearable outfits from the PROVIDED_CATALOG. Each outfit MUST contain 3 to 4 valid product IDs from the catalog (e.g., Top + Bottom + Footwear + optional Jacket/Accessory).
+3. Recommend between 6 and 10 diverse clothing and footwear products covering relevant categories (such as T-shirts/Tops, Shirts/Dresses, Jeans/Trousers, Jackets/Hoodies, Sneakers, and Formal/Casual Shoes) matching the customer's preferred department (${params.preferredDepartment}) and description.
+4. Build 2 to 3 complete, wearable outfits from the PROVIDED_CATALOG. Each outfit MUST contain 3 to 4 valid product IDs from the catalog (e.g., Top + Bottom + Footwear + optional Jacket).
 5. Write concise, bespoke, high-fashion "matchReason" explanations (1-2 sentences) linking each product directly to the customer's personality, lifestyle, or aesthetic.
 6. If a maximum budget was specified or mentioned by the customer, prioritize items fitting that range while clearly expressing budgetSummary in Indian Rupees (₹).`;
 
@@ -167,7 +167,7 @@ ${JSON.stringify(catalogPayload)}`;
                 categoryGroup: {
                   type: Type.STRING,
                   description:
-                    'Category label such as T-Shirts, Shirts, Dresses, Jeans, Trousers, Jackets, Sneakers, Formal Shoes, Accessories',
+                    'Category label such as T-Shirts, Tops, Shirts, Dresses, Jeans, Trousers, Hoodies, Jackets, Sneakers, Casual Shoes, Formal Shoes',
                 },
                 matchReason: {
                   type: Type.STRING,

@@ -150,7 +150,7 @@ export function AIStylistSection({
             DISCOVER YOUR PERSONAL STYLE
           </h2>
           <p className="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
-            Describe your personality, daily rhythm, colour sensibility, and occasions. Our AI stylist analyses your profile and curates real, in-stock garments, footwear, accessories, and complete outfits from the URBANFLEX catalogue.
+            Describe your personality, daily rhythm, colour sensibility, and occasions. Our AI stylist analyses your profile and curates real, in-stock clothing, footwear, and complete outfits from the URBANFLEX catalogue.
           </p>
         </div>
 
@@ -233,10 +233,10 @@ export function AIStylistSection({
                     onChange={(e) => setBudgetMaxInr(e.target.value)}
                     className="h-[38px] bg-black border border-zinc-800 px-3 text-xs text-white focus:border-white focus:outline-none cursor-pointer"
                   >
-                    <option value="">Any Luxury Tier</option>
+                    <option value="">Any Price Tier</option>
+                    <option value="5000">Under ₹5,000</option>
                     <option value="10000">Under ₹10,000</option>
-                    <option value="20000">Under ₹20,000</option>
-                    <option value="30000">Under ₹30,000</option>
+                    <option value="15000">Under ₹15,000</option>
                   </select>
                 </div>
               </div>

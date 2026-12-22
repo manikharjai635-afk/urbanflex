@@ -386,7 +386,7 @@ app.post(
       let eligibleProducts = hydratedAll.filter((p) => p.totalStock > 0);
       if (preferredDepartment !== 'ALL') {
         eligibleProducts = eligibleProducts.filter(
-          (p) => p.department === preferredDepartment || p.department === 'ACCESSORIES'
+          (p) => p.department === preferredDepartment
         );
       }
 
@@ -465,8 +465,8 @@ app.post(
           parsedOccasions: JSON.stringify(aiResult.profile.lifestyleOccasions),
           parsedFootwear: JSON.stringify(aiResult.profile.preferredFootwear),
           budgetSummary: aiResult.profile.budgetSummary,
-          budgetMinCents: (aiResult.profile.budgetMinInr || 4500) * 100,
-          budgetMaxCents: (aiResult.profile.budgetMaxInr || 35000) * 100,
+          budgetMinCents: (aiResult.profile.budgetMinInr || 2500) * 100,
+          budgetMaxCents: (aiResult.profile.budgetMaxInr || 20000) * 100,
         })
         .returning();
 
@@ -911,7 +911,7 @@ app.post('/api/orders', requireAuth, async (req: AuthRequest, res: Response) => 
       (sum, item) => sum + item.product.priceCents * item.quantity,
       0
     );
-    const shippingCents = subtotalCents >= 1500000 ? 0 : 49900;
+    const shippingCents = subtotalCents >= 800000 ? 0 : 24900;
     const totalCents = subtotalCents + shippingCents;
 
     const suffix = Math.floor(1000 + Math.random() * 9000);
@@ -1245,7 +1245,6 @@ app.get('/api/admin/analytics', requireAdmin, async (_req: AuthRequest, res: Res
     const deptMap = new Map<string, { revenueCents: number; units: number }>([
       ['MEN', { revenueCents: 0, units: 0 }],
       ['WOMEN', { revenueCents: 0, units: 0 }],
-      ['ACCESSORIES', { revenueCents: 0, units: 0 }],
     ]);
 
     const productSales = new Map<number, { units: number; revenueCents: number }>();
@@ -1364,7 +1363,7 @@ app.get('/api/admin/products', requireAdmin, async (_req: AuthRequest, res: Resp
 
 const adminCreateProductSchema = z.object({
   name: z.string().trim().min(2).max(160),
-  department: z.enum(['MEN', 'WOMEN', 'ACCESSORIES']),
+  department: z.enum(['MEN', 'WOMEN']),
   subcategory: z.string().trim().min(2).max(80),
   description: z.string().trim().min(10).max(2000),
   priceInr: z.number().min(100).max(5000000),
@@ -1390,16 +1389,13 @@ app.post('/api/admin/products', requireAdmin, async (req: AuthRequest, res: Resp
     }
 
     const d = parsed.data;
-    const defaultImg =
-      d.department === 'WOMEN'
-        ? STUDIO_IMAGES.womens
-        : d.department === 'ACCESSORIES'
-          ? STUDIO_IMAGES.accessories
-          : d.subcategory.toLowerCase().includes('sneaker')
-            ? STUDIO_IMAGES.sneakers
-            : d.subcategory.toLowerCase().includes('shoe')
-              ? STUDIO_IMAGES.formalShoes
-              : STUDIO_IMAGES.mens;
+    const defaultImg = d.subcategory.toLowerCase().includes('sneaker')
+      ? STUDIO_IMAGES.sneakers
+      : d.subcategory.toLowerCase().includes('shoe')
+        ? STUDIO_IMAGES.formalShoes
+        : d.department === 'WOMEN'
+          ? STUDIO_IMAGES.womens
+          : STUDIO_IMAGES.mens;
 
     const finalImg = d.imageUrl && d.imageUrl.length > 0 ? d.imageUrl : defaultImg;
     if (!isSafeImageUrl(finalImg)) {

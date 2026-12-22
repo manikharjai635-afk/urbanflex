@@ -79,7 +79,7 @@ export function CheckoutOrdersView({
     (sum, item) => sum + item.product.priceCents * item.quantity,
     0
   );
-  const shippingCents = subtotalCents === 0 || subtotalCents >= 1500000 ? 0 : 49900;
+  const shippingCents = subtotalCents === 0 || subtotalCents >= 800000 ? 0 : 24900;
   const totalCents = subtotalCents + shippingCents;
 
   const handleCheckoutSubmit = async (e: React.FormEvent) => {
@@ -287,7 +287,7 @@ export function CheckoutOrdersView({
                 Shipping Details
               </h1>
               <p className="text-xs text-zinc-500">
-                Complimentary express delivery on orders above ₹15,000.
+                Complimentary express delivery on orders above ₹8,000.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">

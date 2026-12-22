@@ -31,15 +31,19 @@ export function CatalogView({
   const [searchQuery, setSearchQuery] = useState<string>(initialSearch);
   const [selectedSize, setSelectedSize] = useState<string>('ALL');
   const [selectedColor, setSelectedColor] = useState<string>('ALL');
-  const [maxPriceInr, setMaxPriceInr] = useState<number>(40000);
+  const [maxPriceInr, setMaxPriceInr] = useState<number>(25000);
   const [sortBy, setSortBy] = useState<string>('featured');
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const visibleCategories = useMemo(() => {
     const filtered =
-      department === 'ALL'
-        ? categories
-        : categories.filter((c) => c.department === department);
+      department === 'SHOES'
+        ? categories.filter((c) =>
+            ['Sneakers', 'Casual Shoes', 'Formal Shoes'].includes(c.name)
+          )
+        : department === 'ALL'
+          ? categories
+          : categories.filter((c) => c.department === department);
     return Array.from(new Set(filtered.map((c) => c.name)));
   }, [categories, department]);
 
@@ -50,7 +54,11 @@ export function CatalogView({
   const availableSizes = useMemo(() => {
     const set = new Set<string>();
     for (const p of products) {
-      if (department !== 'ALL' && p.department !== department) continue;
+      if (department === 'SHOES') {
+        if (!['Sneakers', 'Casual Shoes', 'Formal Shoes'].includes(p.subcategory)) continue;
+      } else if (department !== 'ALL' && p.department !== department) {
+        continue;
+      }
       for (const v of p.variants) {
         if (v.stockQuantity > 0) set.add(v.size);
       }
@@ -60,7 +68,11 @@ export function CatalogView({
 
   const filteredProducts = useMemo(() => {
     let list = [...products];
-    if (department !== 'ALL') {
+    if (department === 'SHOES') {
+      list = list.filter((p) =>
+        ['Sneakers', 'Casual Shoes', 'Formal Shoes'].includes(p.subcategory)
+      );
+    } else if (department !== 'ALL') {
       list = list.filter((p) => p.department === department);
     }
     if (selectedSubcategory !== 'ALL') {
@@ -126,7 +138,7 @@ export function CatalogView({
     setSearchQuery('');
     setSelectedSize('ALL');
     setSelectedColor('ALL');
-    setMaxPriceInr(40000);
+    setMaxPriceInr(25000);
     setSortBy('featured');
   };
 
@@ -143,8 +155,8 @@ export function CatalogView({
               ? "Men's Collection"
               : department === 'WOMEN'
                 ? "Women's Collection"
-                : department === 'ACCESSORIES'
-                  ? 'Luxury Accessories'
+                : department === 'SHOES'
+                  ? 'Footwear Collection'
                   : 'Complete Catalogue'}
           </h1>
         </div>
@@ -197,7 +209,7 @@ export function CatalogView({
       {/* Department Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-4 py-5 border-b border-zinc-200">
         <div className="flex flex-wrap items-center gap-2">
-          {(['ALL', 'MEN', 'WOMEN', 'ACCESSORIES'] as const).map((dept) => (
+          {(['ALL', 'MEN', 'WOMEN', 'SHOES'] as const).map((dept) => (
             <button
               key={dept}
               type="button"
@@ -213,12 +225,12 @@ export function CatalogView({
               }`}
             >
               {dept === 'ALL'
-                ? 'All Departments'
+                ? 'All Pieces'
                 : dept === 'MEN'
                   ? 'Men'
                   : dept === 'WOMEN'
                     ? 'Women'
-                    : 'Accessories'}
+                    : 'Shoes'}
             </button>
           ))}
         </div>
@@ -282,17 +294,17 @@ export function CatalogView({
             </div>
             <input
               type="range"
-              min={4000}
-              max={40000}
-              step={1000}
+              min={2000}
+              max={25000}
+              step={500}
               value={maxPriceInr}
               onChange={(e) => setMaxPriceInr(Number(e.target.value))}
               className="w-full accent-zinc-950 cursor-pointer"
             />
             <div className="flex justify-between text-[11px] text-zinc-400 tabular-nums mt-1">
-              <span>₹4,000</span>
-              <span>₹20,000</span>
-              <span>₹40,000</span>
+              <span>₹2,000</span>
+              <span>₹12,000</span>
+              <span>₹25,000</span>
             </div>
           </div>
 
