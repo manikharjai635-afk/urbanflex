@@ -38,4 +38,10 @@ export const STUDIO_MEDIA = {
   womens: '/src/assets/images/womens_luxury_collection_1795844885862.jpg',
   sneakers: '/src/assets/images/urbanflex_sneakers_studio_1795844886301.jpg',
   formalShoes: '/src/assets/images/urbanflex_formal_shoes_1795844887074.jpg',
+  chunkySneakers: '/src/assets/images/fancy_chunky_sneakers_1798349440952.jpg',
+  partyShirt: '/src/assets/images/fancy_party_shirt_1798349440858.jpg',
+  womenCoord: '/src/assets/images/fancy_women_coord_1798349441756.jpg',
+  blockHeels: '/src/assets/images/fancy_block_heels_1798349439946.jpg',
+  suedeLoafers: '/src/assets/images/fancy_suede_loafers_1798349442171.jpg',
+  satinDress: '/src/assets/images/fancy_satin_dress_1798349441195.jpg',
 };

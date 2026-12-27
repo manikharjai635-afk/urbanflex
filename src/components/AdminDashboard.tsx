@@ -835,6 +835,12 @@ export function AdminDashboard({
                     <option value={STUDIO_MEDIA.womens}>Women&apos;s Studio Look</option>
                     <option value={STUDIO_MEDIA.sneakers}>Luxury Sneakers Studio</option>
                     <option value={STUDIO_MEDIA.formalShoes}>Formal &amp; Boots Studio</option>
+                    <option value={STUDIO_MEDIA.chunkySneakers}>Chunky Mesh Sneakers</option>
+                    <option value={STUDIO_MEDIA.partyShirt}>Men&apos;s Satin Party Shirt</option>
+                    <option value={STUDIO_MEDIA.suedeLoafers}>Tan Suede Loafers</option>
+                    <option value={STUDIO_MEDIA.womenCoord}>Women&apos;s Pearl Co-Ord Look</option>
+                    <option value={STUDIO_MEDIA.blockHeels}>Champagne Block-Heel Sandals</option>
+                    <option value={STUDIO_MEDIA.satinDress}>Emerald Satin Midi Dress</option>
                   </select>
                 </div>
                 <div>
@@ -1109,7 +1115,20 @@ export function AdminDashboard({
                         {order.items.map((i) => `${i.productName} (${i.size}×${i.quantity})`).join(', ')}
                       </td>
                       <td className="py-3.5 px-4 text-zinc-600 whitespace-nowrap">
-                        {order.paymentMethod}
+                        <span className="block font-medium text-zinc-900">
+                          {order.paymentMethod === 'Cash on Delivery'
+                            ? 'COD (Cash on Delivery)'
+                            : order.paymentMethod}
+                        </span>
+                        <span
+                          className={`block text-[11px] ${
+                            order.paymentMethod === 'Cash on Delivery'
+                              ? 'text-amber-700 font-medium'
+                              : 'text-emerald-700'
+                          }`}
+                        >
+                          {order.paymentStatus}
+                        </span>
                       </td>
                       <td className="py-3.5 px-4 text-right font-semibold text-zinc-950">
                         {formatPrice(order.totalCents)}

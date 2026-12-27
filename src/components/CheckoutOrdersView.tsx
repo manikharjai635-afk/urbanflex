@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import {
+  Banknote,
   CheckCircle2,
   CreditCard,
   Package,
+  Smartphone,
   Truck,
   ShieldCheck,
   Search,
@@ -362,36 +364,61 @@ export function CheckoutOrdersView({
             {/* Payment Method */}
             <div className="pt-6 border-t border-zinc-200">
               <h2 className="font-display text-2xl font-medium text-zinc-950 mb-4">
-                Payment Method
+                Payment &amp; Billing Method
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {(['Card', 'UPI / Instant Pay', 'Cash on Delivery'] as const).map(
-                  (method) => (
-                    <button
-                      key={method}
-                      type="button"
-                      onClick={() => setPaymentMethod(method)}
-                      className={`p-4 border text-left transition-colors cursor-pointer ${
-                        paymentMethod === method
-                          ? 'border-zinc-950 bg-zinc-950 text-white'
-                          : 'border-zinc-300 bg-white text-zinc-800 hover:border-zinc-950'
-                      }`}
-                    >
-                      <CreditCard className="h-4 w-4 mb-2" />
-                      <span className="block text-xs font-semibold">{method}</span>
-                      <span
-                        className={`block text-[11px] mt-0.5 ${
-                          paymentMethod === method ? 'text-zinc-300' : 'text-zinc-500'
+                  (method) => {
+                    const isSelected = paymentMethod === method;
+                    const isCod = method === 'Cash on Delivery';
+                    const Icon = isCod
+                      ? Banknote
+                      : method === 'UPI / Instant Pay'
+                        ? Smartphone
+                        : CreditCard;
+                    return (
+                      <button
+                        key={method}
+                        type="button"
+                        onClick={() => setPaymentMethod(method)}
+                        className={`p-4 border text-left transition-colors cursor-pointer ${
+                          isSelected
+                            ? 'border-zinc-950 bg-zinc-950 text-white'
+                            : 'border-zinc-300 bg-white text-zinc-800 hover:border-zinc-950'
                         }`}
                       >
-                        {method === 'Cash on Delivery'
-                          ? 'Pay upon parcel arrival'
-                          : 'Instant encrypted verification'}
-                      </span>
-                    </button>
-                  )
+                        <Icon className="h-4 w-4 mb-2" />
+                        <span className="block text-xs font-semibold">
+                          {isCod ? 'COD (Cash on Delivery)' : method}
+                        </span>
+                        <span
+                          className={`block text-[11px] mt-0.5 ${
+                            isSelected ? 'text-zinc-300' : 'text-zinc-500'
+                          }`}
+                        >
+                          {isCod
+                            ? 'Pay cash or UPI on arrival'
+                            : method === 'UPI / Instant Pay'
+                              ? 'GPay, PhonePe & Paytm'
+                              : 'Debit / Credit cards'}
+                        </span>
+                      </button>
+                    );
+                  }
                 )}
               </div>
+
+              {paymentMethod === 'Cash on Delivery' && (
+                <div className="mt-3 p-3.5 border border-zinc-300 bg-zinc-50 flex items-start gap-2.5 text-xs text-zinc-700">
+                  <Banknote className="h-4 w-4 shrink-0 text-zinc-950 mt-0.5" />
+                  <span>
+                    <strong className="font-semibold text-zinc-950">
+                      Cash on Delivery (COD) selected:
+                    </strong>{' '}
+                    Pay {formatPrice(totalCents)} directly to the courier when your order arrives. No extra COD fee.
+                  </span>
+                </div>
+              )}
             </div>
 
             {checkoutError && (
@@ -407,7 +434,9 @@ export function CheckoutOrdersView({
             >
               {placingOrder
                 ? 'Confirming Order...'
-                : `Complete Order · ${formatPrice(totalCents)}`}
+                : paymentMethod === 'Cash on Delivery'
+                  ? `Place COD Order · ${formatPrice(totalCents)}`
+                  : `Complete Order · ${formatPrice(totalCents)}`}
             </button>
           </form>
 
@@ -460,8 +489,20 @@ export function CheckoutOrdersView({
                     {shippingCents === 0 ? 'Complimentary' : formatPrice(shippingCents)}
                   </span>
                 </div>
+                <div className="flex justify-between text-xs text-zinc-600">
+                  <span>Payment Mode</span>
+                  <span className="font-medium text-zinc-900">
+                    {paymentMethod === 'Cash on Delivery'
+                      ? 'COD (Cash on Delivery)'
+                      : paymentMethod}
+                  </span>
+                </div>
                 <div className="flex justify-between text-sm font-semibold text-zinc-950 pt-3 border-t border-zinc-200">
-                  <span>Total Due</span>
+                  <span>
+                    {paymentMethod === 'Cash on Delivery'
+                      ? 'Pay on Delivery (COD)'
+                      : 'Total Due'}
+                  </span>
                   <span className="tabular-nums">{formatPrice(totalCents)}</span>
                 </div>
               </div>

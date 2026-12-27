@@ -201,6 +201,9 @@ export function CartDrawer({
               Proceed to Checkout
               <ArrowRight className="h-4 w-4" />
             </button>
+            <p className="text-[11px] text-center text-zinc-500">
+              Card, UPI &amp; Cash on Delivery (COD) available at billing.
+            </p>
           </div>
         )}
       </aside>

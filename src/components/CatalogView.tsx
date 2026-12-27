@@ -294,7 +294,7 @@ export function CatalogView({
             </div>
             <input
               type="range"
-              min={2000}
+              min={500}
               max={25000}
               step={500}
               value={maxPriceInr}
@@ -302,7 +302,7 @@ export function CatalogView({
               className="w-full accent-zinc-950 cursor-pointer"
             />
             <div className="flex justify-between text-[11px] text-zinc-400 tabular-nums mt-1">
-              <span>₹2,000</span>
+              <span>₹500</span>
               <span>₹12,000</span>
               <span>₹25,000</span>
             </div>
