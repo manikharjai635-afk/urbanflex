@@ -43,12 +43,31 @@ app.use((req, _res, next) => {
 });
 
 app.get('/api/health', async (_req: Request, res: Response) => {
+  const hasDbConfig = Boolean(
+    process.env.DATABASE_URL?.trim() ||
+      process.env.SQL_HOST?.trim() ||
+      process.env.PGHOST?.trim()
+  );
+  if (!hasDbConfig) {
+    return res.status(503).json({
+      status: 'degraded',
+      database: 'disconnected',
+      code: 'MISSING_DB_CONFIG',
+    });
+  }
   try {
     await db.execute(sql`SELECT 1`);
     res.json({ status: 'ok', database: 'connected' });
   } catch (error) {
-    console.error('Health check failed:', error);
-    res.status(503).json({ status: 'degraded', database: 'disconnected' });
+    const errObj = error as { code?: string; message?: string; cause?: { code?: string; message?: string } } | null;
+    const code = errObj?.code || errObj?.cause?.code || 'DB_CONNECTION_ERROR';
+    const detail = errObj?.cause?.message || errObj?.message || 'Unknown error';
+    console.error(`Health check failed [${code}]: ${detail}`);
+    res.status(503).json({
+      status: 'degraded',
+      database: 'disconnected',
+      code: String(code),
+    });
   }
 });
 

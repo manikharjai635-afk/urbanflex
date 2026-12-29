@@ -87,6 +87,11 @@ export function AdminDashboard({
   const [orders, setOrders] = useState<Order[]>([]);
   const [customers, setCustomers] = useState<AdminCustomerRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [dbHealth, setDbHealth] = useState<{
+    checked: boolean;
+    connected: boolean;
+    code?: string;
+  }>({ checked: false, connected: true });
   const [error, setError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
 
@@ -157,13 +162,33 @@ export function AdminDashboard({
     }
   }, [idToken]);
 
+  const checkDbHealth = useCallback(async () => {
+    try {
+      const res = await fetch('/api/health');
+      const data = (await res.json().catch(() => ({}))) as {
+        database?: string;
+        code?: string;
+      };
+      setDbHealth({
+        checked: true,
+        connected: res.ok && data.database === 'connected',
+        code: data.code,
+      });
+    } catch {
+      setDbHealth({ checked: true, connected: false, code: 'HEALTH_UNREACHABLE' });
+    }
+  }, []);
+
   useEffect(() => {
     if (user?.role === 'admin' && idToken) {
       loadAllAdminData();
     } else {
       setLoading(false);
+      if (!user) {
+        checkDbHealth();
+      }
     }
-  }, [user, idToken, loadAllAdminData]);
+  }, [user, idToken, loadAllAdminData, checkDbHealth]);
 
   const showToast = (msg: string) => {
     setFeedback(msg);
@@ -367,6 +392,10 @@ export function AdminDashboard({
       !currentHost.endsWith('.web.app') &&
       !currentHost.endsWith('.firebaseapp.com');
 
+    const showDomainHint = Boolean(
+      authError && authError.toLowerCase().includes('unauthorized')
+    );
+
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
         <ShieldAlert className="h-10 w-10 text-zinc-400 mx-auto mb-4 stroke-[1.25]" />
@@ -376,6 +405,28 @@ export function AdminDashboard({
         <p className="text-sm text-zinc-600 mb-6">
           Sign in with your URBANFLEX owner Google account (<span className="font-medium text-zinc-900">manikharjai635@gmail.com</span>) to add products, adjust prices, manage stock, track orders, and view sales analytics.
         </p>
+        {dbHealth.checked && !dbHealth.connected && (
+          <div
+            role="alert"
+            className="mb-5 p-4 border border-amber-300 bg-amber-50 text-xs text-amber-950 text-left space-y-2"
+          >
+            <p className="font-semibold">
+              Database Disconnected{dbHealth.code ? ` (${dbHealth.code})` : ''}
+            </p>
+            <p className="text-amber-900">
+              {dbHealth.code === 'MISSING_DB_CONFIG'
+                ? 'DATABASE_URL is not set on this server yet. Add your PostgreSQL DATABASE_URL (and SQL_SSL=true) in Hostinger hPanel → Environment variables, run npm run db:push once, and redeploy.'
+                : 'Your server cannot connect to PostgreSQL right now. Verify DATABASE_URL and SQL_SSL in Hostinger hPanel → Environment variables, run npm run db:push if tables are missing, and redeploy.'}
+            </p>
+            <button
+              type="button"
+              onClick={checkDbHealth}
+              className="px-3 py-1.5 border border-amber-700 text-[11px] font-semibold uppercase tracking-wider text-amber-950 hover:bg-amber-100 cursor-pointer"
+            >
+              Recheck Connection
+            </button>
+          </div>
+        )}
         {authError && (
           <div
             role="alert"
@@ -404,17 +455,17 @@ export function AdminDashboard({
             </a>
           )}
         </div>
-        {isCustomDomain && (
+        {showDomainHint && isCustomDomain && (
           <div className="mt-6 p-4 border border-zinc-200 bg-zinc-50 text-left text-xs text-zinc-600 space-y-1.5">
             <p className="font-semibold text-zinc-900">
-              Hosting on a custom domain ({currentHost})?
+              Domain authorization needed ({currentHost})
             </p>
             <p>
               In Firebase Console (<span className="font-mono text-[11px]">encoded-scanner-77cvm</span>), go to{' '}
               <span className="font-medium text-zinc-900">
                 Authentication → Settings → Authorized domains
               </span>{' '}
-              and add <span className="font-mono text-[11px] text-zinc-950">{currentHost}</span> so Google Sign-In is allowed.
+              and add <span className="font-mono text-[11px] text-zinc-950">{currentHost}</span>.
             </p>
           </div>
         )}

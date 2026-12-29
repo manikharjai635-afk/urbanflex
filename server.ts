@@ -67,8 +67,27 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  app.listen(PORT, '0.0.0.0', async () => {
     console.log(`URBANFLEX server running on http://0.0.0.0:${PORT}`);
+    const hasDatabaseUrl = Boolean(process.env.DATABASE_URL?.trim());
+    const hasSqlHost = Boolean(process.env.SQL_HOST?.trim() || process.env.PGHOST?.trim());
+    if (!hasDatabaseUrl && !hasSqlHost) {
+      console.error(
+        'DB CHECK: MISSING_DB_CONFIG — Neither DATABASE_URL nor SQL_HOST is set in environment variables.'
+      );
+      return;
+    }
+    try {
+      const { sql } = await import('drizzle-orm');
+      const { db } = await import('./src/db/index.ts');
+      await db.execute(sql`SELECT 1`);
+      console.log('DB CHECK: PostgreSQL connected successfully.');
+    } catch (err) {
+      const e = err as { code?: string; message?: string; cause?: { code?: string; message?: string } };
+      const code = e?.code || e?.cause?.code || 'UNKNOWN';
+      const detail = e?.cause?.message || e?.message || String(err);
+      console.error(`DB CHECK FAILED [${code}]: ${detail}`);
+    }
   });
 }
 
