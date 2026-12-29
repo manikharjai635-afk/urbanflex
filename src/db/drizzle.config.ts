@@ -31,9 +31,11 @@ const sqlPort =
   process.env.SQL_PORT || process.env.PGPORT
     ? Number(process.env.SQL_PORT || process.env.PGPORT)
     : undefined;
+const isUnixSocket = Boolean(!databaseUrl && sqlHost && sqlHost.startsWith('/'));
 const useSsl =
-  process.env.SQL_SSL === 'true' ||
-  Boolean(databaseUrl && /sslmode=(require|verify-ca|verify-full)/i.test(databaseUrl));
+  !isUnixSocket &&
+  (process.env.SQL_SSL?.trim().toLowerCase() === 'true' ||
+    Boolean(databaseUrl && /sslmode=(require|verify-ca|verify-full)/i.test(databaseUrl)));
 
 export default defineConfig({
   schema: './src/db/schema.ts',

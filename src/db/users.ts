@@ -28,6 +28,30 @@ export async function getOrCreateUser(uid: string, email: string, fullName?: str
       return current;
     }
 
+    const existingByEmail = await db
+      .select()
+      .from(users)
+      .where(eq(users.email, normalizedEmail))
+      .limit(1);
+
+    if (existingByEmail.length > 0) {
+      const current = existingByEmail[0];
+      const updated = await db
+        .update(users)
+        .set({
+          uid,
+          fullName:
+            current.fullName ||
+            fullName?.trim() ||
+            normalizedEmail.split('@')[0] ||
+            'URBANFLEX Member',
+          ...(isOwner ? { role: 'admin' } : {}),
+        })
+        .where(eq(users.id, current.id))
+        .returning();
+      return updated[0];
+    }
+
     const result = await db
       .insert(users)
       .values({

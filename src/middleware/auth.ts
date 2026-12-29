@@ -57,15 +57,34 @@ export const requireAuth = async (
   }
 
   const token = authHeader.split('Bearer ')[1];
+  let decoded: DecodedIdToken;
   try {
-    const decoded = await adminAuth.verifyIdToken(token);
+    decoded = await adminAuth.verifyIdToken(token);
+  } catch (error) {
+    console.error('Error verifying Firebase ID token:', error);
+    const code =
+      typeof error === 'object' && error !== null && 'code' in error
+        ? String((error as { code?: unknown }).code)
+        : '';
+    return res.status(401).json({
+      error: code
+        ? `Session verification failed (${code}). Please sign in again.`
+        : 'Invalid or expired session. Please sign in again.',
+    });
+  }
+
+  try {
     req.firebaseUser = decoded;
     const email = decoded.email || `${decoded.uid}@urbanflex.user`;
     req.dbUser = await getOrCreateUser(decoded.uid, email, decoded.name);
     next();
   } catch (error) {
-    console.error('Error verifying Firebase ID token:', error);
-    return res.status(401).json({ error: 'Invalid or expired session. Please sign in again.' });
+    console.error('Error syncing authenticated user to database:', error);
+    const msg =
+      error instanceof Error
+        ? error.message
+        : 'Unable to sync your account with the database.';
+    return res.status(500).json({ error: msg });
   }
 };
 

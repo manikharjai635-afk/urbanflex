@@ -24,7 +24,11 @@ import {
   requireAdmin,
   requireAuth,
 } from '../middleware/auth.ts';
-import { generateStylistRecommendations } from '../lib/gemini.ts';
+import {
+  generateStylistRecommendations,
+  generateChatbotReply,
+  type OrderLookupForChat,
+} from '../lib/gemini.ts';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -1179,6 +1183,102 @@ app.get('/api/orders/track/:orderNumber', optionalAuth, async (req: AuthRequest,
   } catch (error) {
     console.error('GET /api/orders/track failed:', error);
     res.status(500).json({ error: 'Unable to look up order right now.' });
+  }
+});
+
+// ============================================================================
+// STOREFRONT CONCIERGE CHATBOT ROUTE
+// ============================================================================
+
+const chatRequestSchema = z.object({
+  message: z.string().trim().min(1).max(600),
+  history: z
+    .array(
+      z.object({
+        role: z.enum(['user', 'assistant']),
+        text: z.string().trim().min(1).max(1200),
+      })
+    )
+    .max(12)
+    .optional(),
+});
+
+app.post('/api/chat', async (req: Request, res: Response) => {
+  try {
+    await ensureCatalogSeeded();
+    const parsed = chatRequestSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: 'Please enter a valid message.' });
+    }
+
+    const activeProducts = await db
+      .select()
+      .from(products)
+      .where(eq(products.isActive, true));
+    const hydrated = await hydrateProducts(activeProducts);
+    const hydratedById = new Map(hydrated.map((p) => [p.id, p]));
+
+    const catalogForAI = hydrated.map((p) => ({
+      id: p.id,
+      name: p.name,
+      department: p.department,
+      subcategory: p.subcategory,
+      priceInr: Math.round(p.priceCents / 100),
+      color: p.color,
+      styleTags: p.styleTags,
+      occasions: p.occasions,
+      description: p.description,
+      availableSizes: p.variants
+        .filter((v) => v.stockQuantity > 0)
+        .map((v) => v.size),
+    }));
+
+    // Optional live order status lookup when customer pastes UF-YYYY-XXXX
+    let orderLookup: OrderLookupForChat | null = null;
+    const orderMatch = parsed.data.message.toUpperCase().match(/\bUF-\d{4}-\d{4}\b/);
+    if (orderMatch) {
+      const [found] = await db
+        .select()
+        .from(orders)
+        .where(eq(orders.orderNumber, orderMatch[0]))
+        .limit(1);
+      if (found) {
+        orderLookup = {
+          orderNumber: found.orderNumber,
+          status: found.status,
+          paymentMethod: found.paymentMethod,
+          paymentStatus: found.paymentStatus,
+          totalInr: Math.round(found.totalCents / 100),
+          shippingCity: found.shippingCity,
+          trackingCode: found.trackingCode,
+        };
+      }
+    }
+
+    const result = await generateChatbotReply({
+      message: parsed.data.message,
+      history: parsed.data.history ?? [],
+      catalog: catalogForAI,
+      orderLookup,
+    });
+
+    const suggestedProducts = result.suggestedProductIds
+      .map((id) => hydratedById.get(id))
+      .filter((p): p is NonNullable<typeof p> => Boolean(p))
+      .slice(0, 3);
+
+    res.json({
+      reply: result.reply,
+      products: suggestedProducts,
+      actions: result.suggestedActions.slice(0, 2),
+    });
+  } catch (error) {
+    console.error('POST /api/chat failed:', error);
+    const msg =
+      error instanceof Error
+        ? error.message
+        : 'Unable to reach the assistant right now. Please try again.';
+    res.status(502).json({ error: msg });
   }
 });
 

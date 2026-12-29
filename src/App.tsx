@@ -30,6 +30,7 @@ import { CheckoutOrdersView } from './components/CheckoutOrdersView.tsx';
 import { OrderTrackingView } from './components/OrderTrackingView.tsx';
 import { AdminDashboard } from './components/AdminDashboard.tsx';
 import { Footer } from './components/Footer.tsx';
+import { ChatBotWidget } from './components/ChatBotWidget.tsx';
 
 type ShowcaseTab =
   | 'trending_clothing'
@@ -38,7 +39,7 @@ type ShowcaseTab =
   | 'best_sellers';
 
 export default function App() {
-  const { profile, idToken, signInWithGoogle, signOut } = useAuth();
+  const { profile, idToken, signingIn, authError, clearAuthError, signInWithGoogle, signOut } = useAuth();
 
   const [view, setView] = useState<AppView>(() => {
     if (typeof window !== 'undefined' && window.location.pathname === '/admin') {
@@ -509,6 +510,26 @@ export default function App() {
         onSignIn={signInWithGoogle}
         onSignOut={signOut}
       />
+
+      {/* Visible Authentication Error Banner */}
+      {authError && (
+        <div
+          role="alert"
+          className="bg-red-50 border-b border-red-200 px-4 sm:px-6 lg:px-10 py-3"
+        >
+          <div className="mx-auto max-w-[1440px] flex items-center justify-between gap-4 text-xs text-red-800">
+            <span>{authError}</span>
+            <button
+              type="button"
+              onClick={clearAuthError}
+              className="p-1 text-red-700 hover:text-red-950 shrink-0 cursor-pointer"
+              aria-label="Dismiss sign-in error"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Quick Search Overlay */}
       {searchModalOpen && (
@@ -1081,6 +1102,8 @@ export default function App() {
             idToken={idToken}
             onCatalogMutated={loadCatalog}
             onSignIn={signInWithGoogle}
+            signingIn={signingIn}
+            authError={authError}
           />
         )}
       </main>
@@ -1103,6 +1126,15 @@ export default function App() {
           setView('checkout');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
+      />
+
+      {/* Floating Storefront Concierge Chatbot */}
+      <ChatBotWidget
+        hidden={cartOpen}
+        onSelectProduct={handleSelectProduct}
+        onAddToCart={handleAddToCart}
+        onNavigate={handleNavigate}
+        onOpenCart={() => setCartOpen(true)}
       />
 
       {/* Instant Feedback Toast */}

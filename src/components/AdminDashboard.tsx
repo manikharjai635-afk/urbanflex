@@ -41,6 +41,8 @@ interface AdminDashboardProps {
   idToken: string | null;
   onCatalogMutated: () => void;
   onSignIn: () => void;
+  signingIn?: boolean;
+  authError?: string | null;
 }
 
 type AdminTab = 'overview' | 'products' | 'orders' | 'customers' | 'ai';
@@ -76,6 +78,8 @@ export function AdminDashboard({
   idToken,
   onCatalogMutated,
   onSignIn,
+  signingIn = false,
+  authError,
 }: AdminDashboardProps) {
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
   const [analytics, setAnalytics] = useState<AdminAnalytics | null>(null);
@@ -351,8 +355,20 @@ export function AdminDashboard({
   };
 
   if (!user) {
+    const currentHost =
+      typeof window !== 'undefined' ? window.location.hostname : '';
+    const isInIframe =
+      typeof window !== 'undefined' && window.self !== window.top;
+    const isCustomDomain =
+      Boolean(currentHost) &&
+      currentHost !== 'localhost' &&
+      currentHost !== '127.0.0.1' &&
+      !currentHost.endsWith('.run.app') &&
+      !currentHost.endsWith('.web.app') &&
+      !currentHost.endsWith('.firebaseapp.com');
+
     return (
-      <div className="mx-auto max-w-xl px-4 py-24 text-center">
+      <div className="mx-auto max-w-xl px-4 py-20 text-center">
         <ShieldAlert className="h-10 w-10 text-zinc-400 mx-auto mb-4 stroke-[1.25]" />
         <h1 className="font-display text-3xl text-zinc-950 mb-2">
           Admin Dashboard
@@ -360,13 +376,48 @@ export function AdminDashboard({
         <p className="text-sm text-zinc-600 mb-6">
           Sign in with your URBANFLEX owner Google account (<span className="font-medium text-zinc-900">manikharjai635@gmail.com</span>) to add products, adjust prices, manage stock, track orders, and view sales analytics.
         </p>
-        <button
-          type="button"
-          onClick={onSignIn}
-          className="px-6 py-3 bg-zinc-950 text-white text-xs font-semibold uppercase tracking-wider hover:bg-zinc-800 transition-colors cursor-pointer"
-        >
-          Sign In with Google
-        </button>
+        {authError && (
+          <div
+            role="alert"
+            className="mb-5 p-3.5 border border-red-200 bg-red-50 text-xs text-red-800 text-left"
+          >
+            {authError}
+          </div>
+        )}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={onSignIn}
+            disabled={signingIn}
+            className="w-full sm:w-auto px-6 py-3 bg-zinc-950 text-white text-xs font-semibold uppercase tracking-wider hover:bg-zinc-800 transition-colors cursor-pointer disabled:opacity-50"
+          >
+            {signingIn ? 'Opening Google Sign-In...' : 'Sign In with Google'}
+          </button>
+          {isInIframe && (
+            <a
+              href={window.location.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto px-5 py-3 border border-zinc-300 bg-white text-xs font-semibold uppercase tracking-wider text-zinc-800 hover:border-zinc-950 transition-colors"
+            >
+              Open in New Tab
+            </a>
+          )}
+        </div>
+        {isCustomDomain && (
+          <div className="mt-6 p-4 border border-zinc-200 bg-zinc-50 text-left text-xs text-zinc-600 space-y-1.5">
+            <p className="font-semibold text-zinc-900">
+              Hosting on a custom domain ({currentHost})?
+            </p>
+            <p>
+              In Firebase Console (<span className="font-mono text-[11px]">encoded-scanner-77cvm</span>), go to{' '}
+              <span className="font-medium text-zinc-900">
+                Authentication → Settings → Authorized domains
+              </span>{' '}
+              and add <span className="font-mono text-[11px] text-zinc-950">{currentHost}</span> so Google Sign-In is allowed.
+            </p>
+          </div>
+        )}
       </div>
     );
   }

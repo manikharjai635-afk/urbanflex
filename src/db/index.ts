@@ -23,9 +23,11 @@ export const createPool = () => {
           /(supabase|neon\.tech|render\.com|aivencloud\.com|cockroachlabs)/i.test(databaseUrl))
     );
     const useSsl =
-      explicitSsl === 'true' ||
-      (explicitSsl !== 'false' &&
-        (urlRequiresSsl || (!isUnixSocket && process.env.NETLIFY === 'true')));
+      !isUnixSocket || Boolean(databaseUrl)
+        ? explicitSsl === 'true' ||
+          (explicitSsl !== 'false' &&
+            (urlRequiresSsl || (!isUnixSocket && process.env.NETLIFY === 'true')))
+        : false;
 
     global._postgresPool = new Pool({
       ...(databaseUrl
