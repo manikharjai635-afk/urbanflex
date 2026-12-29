@@ -80,8 +80,12 @@ async function startServer() {
     try {
       const { sql } = await import('drizzle-orm');
       const { db } = await import('./src/db/index.ts');
+      const { ensureSchemaExists } = await import('./src/db/bootstrap.ts');
+      const { ensureCatalogSeeded } = await import('./src/db/seed.ts');
       await db.execute(sql`SELECT 1`);
-      console.log('DB CHECK: PostgreSQL connected successfully.');
+      await ensureSchemaExists();
+      await ensureCatalogSeeded();
+      console.log('DB CHECK: PostgreSQL connected, schema verified, and catalog ready.');
     } catch (err) {
       const e = err as { code?: string; message?: string; cause?: { code?: string; message?: string } };
       const code = e?.code || e?.cause?.code || 'UNKNOWN';

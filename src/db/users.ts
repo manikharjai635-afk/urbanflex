@@ -1,11 +1,13 @@
 import { eq } from 'drizzle-orm';
 import { db } from './index.ts';
+import { ensureSchemaExists } from './bootstrap.ts';
 import { users } from './schema.ts';
 
 const OWNER_ADMIN_EMAIL = 'manikharjai635@gmail.com';
 
 export async function getOrCreateUser(uid: string, email: string, fullName?: string) {
   try {
+    await ensureSchemaExists();
     const normalizedEmail = email.trim().toLowerCase();
     const isOwner = normalizedEmail === OWNER_ADMIN_EMAIL;
 

@@ -1,5 +1,6 @@
 import { count } from 'drizzle-orm';
 import { db } from './index.ts';
+import { ensureSchemaExists } from './bootstrap.ts';
 import { categories, products, productVariants, reviews } from './schema.ts';
 
 export const STUDIO_IMAGES = {
@@ -681,6 +682,7 @@ export async function ensureCatalogSeeded(): Promise<void> {
 
   seedPromise = (async () => {
     try {
+      await ensureSchemaExists();
       const [{ value: existingProductsCount }] = await db
         .select({ value: count() })
         .from(products);
