@@ -1102,6 +1102,7 @@ export default function App() {
             idToken={idToken}
             onCatalogMutated={loadCatalog}
             onSignIn={signInWithGoogle}
+            onSignOut={signOut}
             signingIn={signingIn}
             authError={authError}
           />

@@ -20,6 +20,7 @@ import {
   Save,
   Search,
   RotateCcw,
+  LogOut,
 } from 'lucide-react';
 import type {
   AdminAnalytics,
@@ -41,6 +42,7 @@ interface AdminDashboardProps {
   idToken: string | null;
   onCatalogMutated: () => void;
   onSignIn: () => void;
+  onSignOut?: () => void;
   signingIn?: boolean;
   authError?: string | null;
 }
@@ -78,6 +80,7 @@ export function AdminDashboard({
   idToken,
   onCatalogMutated,
   onSignIn,
+  onSignOut,
   signingIn = false,
   authError,
 }: AdminDashboardProps) {
@@ -480,9 +483,19 @@ export function AdminDashboard({
         <h1 className="font-display text-3xl text-zinc-950 mb-2">
           Restricted Executive Portal
         </h1>
-        <p className="text-sm text-zinc-600">
+        <p className="text-sm text-zinc-600 mb-6">
           Your account ({user.email}) is registered as a customer. Admin permissions are restricted to the store owner (<span className="font-medium text-zinc-900">manikharjai635@gmail.com</span>).
         </p>
+        {onSignOut && (
+          <button
+            type="button"
+            onClick={onSignOut}
+            className="px-5 py-2.5 border border-zinc-300 bg-white text-xs font-semibold uppercase tracking-wider text-zinc-800 hover:border-zinc-950 inline-flex items-center gap-2 cursor-pointer"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            Sign Out &amp; Switch Account
+          </button>
+        )}
       </div>
     );
   }
@@ -493,7 +506,7 @@ export function AdminDashboard({
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-zinc-200 mb-8">
         <div>
           <p className="text-xs tracking-[0.2em] uppercase text-zinc-500 mb-1.5">
-            URBANFLEX Executive Console · /admin
+            URBANFLEX Executive Console · Signed in as {user.email}
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-medium text-zinc-950">
             Admin Dashboard
@@ -517,6 +530,16 @@ export function AdminDashboard({
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
           </button>
+          {onSignOut && (
+            <button
+              type="button"
+              onClick={onSignOut}
+              className="px-4 py-2.5 border border-zinc-300 bg-white text-xs font-medium text-zinc-800 hover:border-zinc-950 flex items-center gap-2 cursor-pointer"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Sign Out
+            </button>
+          )}
         </div>
       </div>
 
